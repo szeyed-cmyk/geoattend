@@ -1,0 +1,21 @@
+# Render Blueprint for GeoAttend Pro UI prototype (static site)
+# Docs: https://render.com/docs/static-sites  |  https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: geoattend-pro-prototype
+    runtime: static
+    plan: free
+    # Plain HTML/CSS/JS - nothing to compile.
+    buildCommand: echo "Static prototype - no build step"
+    # Folder that contains index.html. "." = the repo root.
+    staticPublishPath: .
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
