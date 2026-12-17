@@ -4,7 +4,6 @@ services:
   - type: web
     name: geoattend-pro-prototype
     runtime: static
-    plan: free
     # Plain HTML/CSS/JS - nothing to compile.
     buildCommand: echo "Static prototype - no build step"
     # Folder that contains index.html. "." = the repo root.
